@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "Incident",
+  "namespace": "io.confluent.hackathon",
+  "fields": [
+    {"name": "incident_id", "type": "string"},
+    {"name": "created_at", "type": "long", "logicalType": "timestamp-millis"},
+    {"name": "updated_at", "type": "long", "logicalType": "timestamp-millis"},
+    {"name": "service", "type": "string"},
+    {"name": "anomaly_type", "type": "string"},
+    {"name": "severity", "type": "string"},
+    {"name": "status", "type": {"type": "enum", "name": "IncidentStatus", "symbols": ["OPEN","INVESTIGATING","RESOLVED","CLOSED"]}},
+    {"name": "anomaly_id", "type": "string"},
+    {"name": "runbook_title", "type": ["null","string"], "default": null}
+  ]
+}

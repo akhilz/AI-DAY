@@ -1,0 +1,54 @@
+{
+  "HIGH_ERROR_RATE": {
+    "anomaly_type": "HIGH_ERROR_RATE",
+    "title": "High Error Rate Response Runbook",
+    "description": "Service is returning errors at an elevated rate, indicating a systemic issue.",
+    "steps": [
+      "1. Check recent deployments in the last 30 minutes",
+      "2. Review error logs for common exception patterns",
+      "3. Check downstream service dependencies for failures",
+      "4. If CPU > 80%, scale up replicas immediately",
+      "5. If memory pressure, consider restarting pods"
+    ],
+    "recommended_action": "SCALE_UP"
+  },
+  "SPIKE_LATENCY": {
+    "anomaly_type": "SPIKE_LATENCY",
+    "title": "Latency Spike Investigation Runbook",
+    "description": "Service response times have spiked above acceptable thresholds.",
+    "steps": [
+      "1. Check database query times — look for slow queries",
+      "2. Review external API call latencies",
+      "3. Check network congestion between services",
+      "4. Profile hot code paths if no external cause found",
+      "5. Consider enabling circuit breaker if downstream is slow"
+    ],
+    "recommended_action": "INVESTIGATE"
+  },
+  "MEMORY_LEAK": {
+    "anomaly_type": "MEMORY_LEAK",
+    "title": "Memory Leak Response Runbook",
+    "description": "Service memory usage is climbing without release, indicating a leak.",
+    "steps": [
+      "1. Capture heap dump before restarting",
+      "2. Restart affected pods to restore service immediately",
+      "3. Analyze heap dump for retained objects",
+      "4. Check for unclosed connections or stream handles",
+      "5. Deploy fix and monitor memory trend post-deploy"
+    ],
+    "recommended_action": "RESTART_SERVICE"
+  },
+  "SERVICE_DOWN": {
+    "anomaly_type": "SERVICE_DOWN",
+    "title": "Service Down Recovery Runbook",
+    "description": "Service is unresponsive or returning 5xx errors on all requests.",
+    "steps": [
+      "1. Check if recent deployment caused the outage",
+      "2. If yes, rollback to previous stable version immediately",
+      "3. Check infrastructure health (disk, network, CPU)",
+      "4. Review startup logs for crash reason",
+      "5. Alert on-call team if rollback does not restore service"
+    ],
+    "recommended_action": "ROLLBACK"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "Resolution",
+  "namespace": "io.confluent.hackathon",
+  "fields": [
+    {"name": "resolution_id", "type": "string"},
+    {"name": "anomaly_id", "type": "string"},
+    {"name": "resolved_at", "type": "long", "logicalType": "timestamp-millis"},
+    {"name": "service", "type": "string"},
+    {"name": "anomaly_type", "type": "string"},
+    {"name": "severity", "type": "string"},
+    {"name": "llm_reasoning", "type": "string"},
+    {"name": "recommended_action", "type": "string"},
+    {"name": "confidence", "type": "string"}
+  ]
+}

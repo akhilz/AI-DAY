@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "AnomalyEvent",
+  "namespace": "io.confluent.hackathon",
+  "fields": [
+    {"name": "anomaly_id", "type": "string"},
+    {"name": "detected_at", "type": "long", "logicalType": "timestamp-millis"},
+    {"name": "service", "type": "string"},
+    {"name": "anomaly_type", "type": {"type": "enum", "name": "AnomalyType", "symbols": ["HIGH_ERROR_RATE","SPIKE_LATENCY","MEMORY_LEAK","SERVICE_DOWN"]}},
+    {"name": "severity", "type": {"type": "enum", "name": "Severity", "symbols": ["LOW","MEDIUM","HIGH","CRITICAL"]}},
+    {"name": "metric_value", "type": "double"},
+    {"name": "threshold", "type": "double"},
+    {"name": "window_start", "type": "long", "logicalType": "timestamp-millis"},
+    {"name": "window_end", "type": "long", "logicalType": "timestamp-millis"}
+  ]
+}

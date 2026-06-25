@@ -1,0 +1,14 @@
+{
+  "type": "record",
+  "name": "system_logs_value",
+  "namespace": "org.apache.flink.avro.generated.record",
+  "fields": [
+    {"name": "log_id",     "type": ["null", "string"], "default": null},
+    {"name": "timestamp",  "type": ["null", "long"],   "default": null},
+    {"name": "service",    "type": ["null", "string"], "default": null},
+    {"name": "level",      "type": ["null", "string"], "default": null},
+    {"name": "message",    "type": ["null", "string"], "default": null},
+    {"name": "latency_ms", "type": ["null", "int"],    "default": null},
+    {"name": "memory_mb",  "type": ["null", "int"],    "default": null}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "record",
+  "name": "Notification",
+  "namespace": "io.confluent.hackathon",
+  "fields": [
+    {"name": "notification_id", "type": "string"},
+    {"name": "anomaly_id", "type": "string"},
+    {"name": "sent_at", "type": "long", "logicalType": "timestamp-millis"},
+    {"name": "channel", "type": {"type": "enum", "name": "Channel", "symbols": ["EMAIL","CONSOLE"]}},
+    {"name": "message", "type": "string"},
+    {"name": "status", "type": {"type": "enum", "name": "NotifStatus", "symbols": ["SENT","FAILED"]}}
+  ]
+}
